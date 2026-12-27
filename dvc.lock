@@ -16,3 +16,27 @@ stages:
       hash: md5
       md5: 236b31177bf414219f736bc8585251e9
       size: 813755
+  split:
+    cmd: python src/split_data.py
+    deps:
+    - path: data/processed/telco_clean.csv
+      hash: md5
+      md5: 236b31177bf414219f736bc8585251e9
+      size: 813755
+    - path: src/split_data.py
+      hash: md5
+      md5: 246c5479aaf058202011eec52957c526
+      size: 889
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5ae4c8e857d212c1c7902b3afd26cba1
+      size: 121916
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e303aae10f213a1b4af5730acb1579a0
+      size: 569960
+    - path: data/processed/val.csv
+      hash: md5
+      md5: d2c5e0e8103868f4e923ced2f325a388
+      size: 122401

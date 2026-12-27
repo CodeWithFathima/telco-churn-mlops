@@ -6,3 +6,12 @@ stages:
     - src/data_cleaning.py
     outs:
     - data/processed/telco_clean.csv
+  split:
+    cmd: python src/split_data.py
+    deps:
+    - data/processed/telco_clean.csv
+    - src/split_data.py
+    outs:
+    - data/processed/test.csv
+    - data/processed/train.csv
+    - data/processed/val.csv
