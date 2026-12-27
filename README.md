@@ -43,4 +43,6 @@ simulated for the feature store and monitoring.
     venv\Scripts\activate
 
 ## Status
-In progress: project setup complete, data exploration next. 
+In progress: project setup complete, data exploration next. ## Status
+In progress: data cleaning and stratified split done (DVC pipeline).
+Next: feature engineering.
