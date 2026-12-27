@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  clean:
+    cmd: python src/data_cleaning.py
+    deps:
+    - path: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/data_cleaning.py
+      hash: md5
+      md5: d530c255da6511b94817ba59d4992860
+      size: 762
+    outs:
+    - path: data/processed/telco_clean.csv
+      hash: md5
+      md5: 236b31177bf414219f736bc8585251e9
+      size: 813755
