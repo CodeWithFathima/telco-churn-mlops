@@ -1,5 +1,7 @@
 # Telco Customer Churn - MLOps Pipeline
 
+![CI](https://github.com/CodeWithFathima/telco-churn-mlops/actions/workflows/ci.yml/badge.svg)
+
 ## Business goal
 The company wants to know which customers are likely to leave, so that it can
 contact them early and try to keep them.
@@ -20,7 +22,7 @@ including services, contract type, charges and the Churn label.
 Limitation: the data has no dates. Timestamps and new incoming data will be
 simulated for the feature store and monitoring.
 
-## Planned pipeline
+## Pipeline
 1. Data ingestion and validation
 2. Data versioning (DVC)
 3. Feature engineering
@@ -42,7 +44,26 @@ simulated for the feature store and monitoring.
     py -3.11 -m venv venv
     venv\Scripts\activate
 
+## Results 
+
+| Model | Recall | Precision | F1 | ROC-AUC | Accuracy |
+|---|---|---|---|---|---|
+| Baseline (always "stays"), validation | 0.00 | 0.00 | 0.00 | 0.50 | 0.73 |
+| Logistic regression (champion), test | 0.78 | 0.52 | 0.62 | 0.85 | 0.75 |
+
+Logistic regression and XGBoost tied on ROC-AUC in 5-fold cross-validation
+(0.844 vs 0.843), so the simpler model with slightly better recall was chosen.
+The test set was used once, for the final score.
+
+## Run the API with Docker
+    docker build -t telco-churn-api .
+    docker run -p 8000:8000 telco-churn-api
+
+Then open http://127.0.0.1:8000/docs and try POST /predict.
+
 ## Status
-In progress: project setup complete, data exploration next. ## Status
-In progress: data cleaning and stratified split done (DVC pipeline).
-Next: feature engineering.
+Done: data cleaning, stratified split, feature engineering (DVC pipeline),
+experiment tracking and model registry (MLflow), FastAPI + Docker,
+unit tests and CI (GitHub Actions).
+Next: drift monitoring (Evidently), feature store (Feast), CI/CD for the
+full pipeline.
