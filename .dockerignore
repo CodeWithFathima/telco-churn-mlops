@@ -6,3 +6,4 @@ mlruns/
 mlflow.db
 notebooks/
 __pycache__/
+venv-monitor/
