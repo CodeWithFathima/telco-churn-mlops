@@ -40,3 +40,32 @@ stages:
       hash: md5
       md5: d2c5e0e8103868f4e923ced2f325a388
       size: 122401
+  features:
+    cmd: python src/features.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5ae4c8e857d212c1c7902b3afd26cba1
+      size: 121916
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e303aae10f213a1b4af5730acb1579a0
+      size: 569960
+    - path: data/processed/val.csv
+      hash: md5
+      md5: d2c5e0e8103868f4e923ced2f325a388
+      size: 122401
+    - path: src/features.py
+      hash: md5
+      md5: 2daa1f7ade60ed5a683a245bd7864de9
+      size: 2179
+    outs:
+    - path: data/features
+      hash: md5
+      md5: e6e03925caa2216c02b9a439f2b6764f.dir
+      size: 278742
+      nfiles: 3
+    - path: models/preprocessor.joblib
+      hash: md5
+      md5: dddee0ade036e20866224d0a0264a2f4
+      size: 7059
