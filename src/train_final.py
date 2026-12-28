@@ -2,6 +2,8 @@ import mlflow
 import mlflow.sklearn
 from sklearn.linear_model import LogisticRegression
 from train import load, evaluate
+import joblib
+
 
 if __name__ == "__main__":
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
@@ -16,6 +18,7 @@ if __name__ == "__main__":
 
     with mlflow.start_run(run_name="champion_logreg"):
         model.fit(X_train,y_train)
+        joblib.dump(model, "models/model.joblib")
         val_m = evaluate(model, X_val, y_val)
         test_m = evaluate(model, X_test, y_test)
         mlflow.log_params(params)
