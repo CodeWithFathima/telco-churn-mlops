@@ -4,6 +4,9 @@ from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (accuracy_score, precision_score,
                              recall_score, f1_score, roc_auc_score)
+from xgboost import XGBClassifier
+from sklearn.model_selection import StratifiedKFold, cross_validate
+
 
 TARGET = "Churn"
 ID_COL = "customerID"
@@ -45,6 +48,7 @@ if __name__ == "__main__":
 
     X_train, y_train = load("data/features/train_features.parquet")
     X_val, y_val = load("data/features/val_features.parquet")
+    spw = (y_train == 0).sum() / (y_train == 1).sum()
     data = (X_train, y_train, X_val, y_val)
 
     run_experiment("baseline_dummy",
@@ -54,5 +58,22 @@ if __name__ == "__main__":
     run_experiment("logreg_balanced",
                    LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42),
                    {"class_weight": "balanced", "max_iter": 1000, "random_state": 42}, data)
-
+   
+    run_experiment("xgb_balanced",
+                   XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.1, scale_pos_weight=spw, random_state=42),
+                   {"n_estimators": 200, "max_depth": 3, "learning_rate": 0.1,
+                    "scale_pos_weight": float(spw), "random_state": 42}, data)    
     
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+    models = {
+        "logreg": LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42),
+        "xgb_balanced":XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.1, scale_pos_weight=spw, random_state=42)
+    }
+
+    for name, m in models.items():
+        s = cross_validate(m, X_train, y_train, cv=cv,
+                           scoring=["roc_auc", "recall", "precision"])
+        print(name,
+              "AUC", round(s["test_roc_auc"].mean(), 3), "+/-", round(s["test_roc_auc"].std(), 3),
+              "recall", round(s["test_recall"].mean(), 3))
