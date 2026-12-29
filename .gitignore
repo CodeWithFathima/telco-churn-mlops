@@ -5,3 +5,4 @@ mlflow.db
 mlruns/
 reports/
 venv-monitor/
+venv-feast/
