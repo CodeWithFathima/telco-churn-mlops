@@ -25,3 +25,14 @@ stages:
     outs:
     - data/features
     - models/preprocessor.joblib
+  train:
+    cmd: python src/train_final.py
+    deps:
+    - data/features
+    - src/train.py
+    - src/train_final.py
+    outs:
+    - models/model.joblib
+    metrics:
+    - metrics/metrics.json:
+        cache: false

@@ -69,3 +69,28 @@ stages:
       hash: md5
       md5: dddee0ade036e20866224d0a0264a2f4
       size: 7059
+  train:
+    cmd: python src/train_final.py
+    deps:
+    - path: data/features
+      hash: md5
+      md5: e6e03925caa2216c02b9a439f2b6764f.dir
+      size: 278742
+      nfiles: 3
+    - path: src/train.py
+      hash: md5
+      md5: ad37bed39605bb68ff9564763b96aeba
+      size: 3127
+    - path: src/train_final.py
+      hash: md5
+      md5: dc699bd70fcc03cc18368ea52437ef6d
+      size: 1551
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 3fb7adb1d256200f49e72086cd46913d
+      size: 392
+    - path: models/model.joblib
+      hash: md5
+      md5: 0c7685b31e209a433e504d8e15802195
+      size: 2015

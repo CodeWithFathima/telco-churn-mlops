@@ -3,6 +3,8 @@ import mlflow.sklearn
 from sklearn.linear_model import LogisticRegression
 from train import load, evaluate
 import joblib
+import json
+from pathlib import Path
 
 
 if __name__ == "__main__":
@@ -21,6 +23,9 @@ if __name__ == "__main__":
         joblib.dump(model, "models/model.joblib")
         val_m = evaluate(model, X_val, y_val)
         test_m = evaluate(model, X_test, y_test)
+        Path("metrics").mkdir(exist_ok=True)
+        with open("metrics/metrics.json", "w") as f:
+            json.dump({"val": val_m, "test": test_m}, f, indent=2)        
         mlflow.log_params(params)
         mlflow.log_metrics({f"val_{k}": v for k, v in val_m.items()})
         mlflow.log_metrics({f"test_{k}": v for k, v in test_m.items()})
